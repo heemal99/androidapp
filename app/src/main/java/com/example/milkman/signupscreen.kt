@@ -1,15 +1,50 @@
 package com.example.milkman
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -22,10 +57,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
-import com.example.thedairy.navigation.Screen
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.thedairy.viewmodel.AuthViewModel
+import androidx.navigation.NavController
+import com.example.milkman.viewmodel.AuthViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,8 +83,8 @@ fun SignUpScreen(navController: NavController) {
             showSuccessMessage = true
             // Navigate to login after showing success message
             kotlinx.coroutines.delay(2000)
-            navController.navigate(Screen.Login.route) {
-                popUpTo(Screen.SignUp.route) { inclusive = true }
+            navController.navigate("login") {
+                popUpTo("signup") { inclusive = true }
             }
             authViewModel.clearSignUpSuccess()
         }
@@ -59,7 +93,7 @@ fun SignUpScreen(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF5F5F5))
+            .background(Color.White)
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -71,7 +105,7 @@ fun SignUpScreen(navController: NavController) {
         ) {
             IconButton(onClick = { navController.popBackStack() }) {
                 Icon(
-                    imageVector = Icons.Default.ArrowBack,
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = "Back",
                     tint = Color(0xFF1E88E5)
                 )
@@ -83,7 +117,7 @@ fun SignUpScreen(navController: NavController) {
                 text = "Create Account",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF1E88E5)
+                color = Color.Blue
             )
 
             Spacer(modifier = Modifier.weight(1f))
@@ -93,7 +127,7 @@ fun SignUpScreen(navController: NavController) {
 
         // Welcome Text
         Text(
-            text = "Join The Dairy Family",
+            text = "Join The Milk Man Family",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = Color.Black
@@ -290,7 +324,7 @@ fun SignUpScreen(navController: NavController) {
                         text = "Account created successfully! Redirecting to login...",
                         color = Color.White,
                         fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }
@@ -323,15 +357,13 @@ fun SignUpScreen(navController: NavController) {
         // Sign Up Button
         Button(
             onClick = {
-                authViewModel.signUp(fullName, email, phone, password) { route ->
-                    // Navigation is handled in LaunchedEffect
-                }
+                authViewModel.signUp(fullName, email, phone, password)
             },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF1E88E5)
+                containerColor = Color.Blue
             ),
             shape = RoundedCornerShape(12.dp),
             enabled = fullName.isNotEmpty() && email.isNotEmpty() && phone.isNotEmpty() &&
@@ -364,10 +396,10 @@ fun SignUpScreen(navController: NavController) {
                 fontSize = 14.sp,
                 color = Color.Gray
             )
-            TextButton(onClick = { navController.navigate(Screen.Login.route) }) {
+            TextButton(onClick = { navController.navigate("login") }) {
                 Text(
                     text = "Sign In",
-                    color = Color(0xFF1E88E5),
+                    color = Color.Blue,
                     fontWeight = FontWeight.Bold
                 )
             }

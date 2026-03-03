@@ -1,4 +1,4 @@
-package com.example.milkman.ui.theme
+package com.milkman.milkman.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
